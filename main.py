@@ -1,6 +1,6 @@
-# $47TABS is a made-up memecoin supposedly backed by all those browser tabs
-# you keep promising yourself you will read later. Its "audit" is the joke's
-# punchline: close a single tab, then instantly open three fresh ones.
+# $47TABS is a fictional memecoin whose supposed backing is the pile of
+# browser tabs you swear you will read later. The "audit" is the punchline:
+# closing one tab only proves you will immediately open three more.
 
 import os
 
@@ -24,9 +24,9 @@ def validate_entry(text):
     if text.strip() == "":
         raise ValueError("entry must not be empty or whitespace only")
 
-    length = len(text)
-    if length < 1 or length > 160:
-        raise ValueError(f"entry must be 1-160 characters, got {length}")
+    char_count = len(text)
+    if char_count < 1 or char_count > 160:
+        raise ValueError(f"entry must be 1-160 characters, got {char_count}")
 
     try:
         encoded = text.encode("utf-8")
@@ -38,27 +38,27 @@ def validate_entry(text):
 
 def write_entry(encoded):
     """Write the validated bytes to the output file, creating its folder."""
-    folder = os.path.dirname(OUTPUT_PATH)
-    if folder:
-        os.makedirs(folder, exist_ok=True)
-    with open(OUTPUT_PATH, "wb") as handle:
-        handle.write(encoded)
+    output_folder = os.path.dirname(OUTPUT_PATH)
+    if output_folder:
+        os.makedirs(output_folder, exist_ok=True)
+    with open(OUTPUT_PATH, "wb") as output_file:
+        output_file.write(encoded)
 
 
 def self_check(expected_bytes):
     """Re-read the output file as bytes and insist it matches exactly."""
-    with open(OUTPUT_PATH, "rb") as handle:
-        actual = handle.read()
-    if actual != expected_bytes:
+    with open(OUTPUT_PATH, "rb") as output_file:
+        actual_bytes = output_file.read()
+    if actual_bytes != expected_bytes:
         raise RuntimeError(
-            f"self-check failed: file holds {actual!r}, expected {expected_bytes!r}"
+            f"self-check failed: file holds {actual_bytes!r}, expected {expected_bytes!r}"
         )
 
 
 def main():
-    encoded = validate_entry(ENTRY_TEXT)
-    write_entry(encoded)
-    self_check(encoded)
+    encoded_entry = validate_entry(ENTRY_TEXT)
+    write_entry(encoded_entry)
+    self_check(encoded_entry)
 
 
 if __name__ == "__main__":
